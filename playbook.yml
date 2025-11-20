@@ -1,0 +1,7 @@
+---
+- hosts: haproxy
+  become: true
+  roles:
+    - nginx
+    - haproxy
+    - keepalived

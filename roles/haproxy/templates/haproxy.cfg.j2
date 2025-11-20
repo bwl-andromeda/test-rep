@@ -1,0 +1,20 @@
+global
+    log /dev/log local0
+    daemon
+
+defaults
+    log     global
+    mode    http
+    option  httplog
+    timeout connect 5000ms
+    timeout client  50000ms
+    timeout server  50000ms
+
+frontend http_front
+    bind *:80
+    default_backend http_back
+
+backend http_back
+{% for host in groups['haproxy'] %}
+    server nginx{{ loop.index }} {{ host }}:8080 check
+{% endfor %}

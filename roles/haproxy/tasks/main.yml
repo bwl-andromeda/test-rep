@@ -1,0 +1,22 @@
+- name: Установить HAProxy
+  apt:
+    name: haproxy
+    state: present
+    update_cache: yes
+
+- name: Скопировать конфиг HAProxy
+  template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    mode: 0644
+
+- name: Проверить конфигурацию HAProxy
+  command: haproxy -c -f /etc/haproxy/haproxy.cfg
+  register: haproxy_check
+  ignore_errors: yes
+
+- name: Перезапустить HAProxy
+  service:
+    name: haproxy
+    state: restarted
+  when: haproxy_check.rc == 0

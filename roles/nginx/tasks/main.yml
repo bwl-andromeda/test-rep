@@ -1,0 +1,26 @@
+---
+- name: Установить Nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Изменить порт Nginx на 8080
+  lineinfile:
+    path: /etc/nginx/sites-available/default
+    regexp: 'listen 80 default_server;'
+    line: 'listen 8080 default_server;'
+    backup: yes
+
+- name: Изменить порт Nginx на 8080 для IPv6
+  lineinfile:
+    path: /etc/nginx/sites-available/default
+    regexp: 'listen \[::\]:80 default_server;'
+    line: 'listen [::]:8080 default_server;'
+    backup: yes
+
+- name: Перезапустить Nginx
+  service:
+    name: nginx
+    state: restarted
+    enabled: yes
